@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gina Nolitha (Fredman-Jacobson)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, minimal, a portfolio that gets out of the way.
+   IDEA: a black stage; the menu is the set list, the name is the headliner.
+   PICTURE: the name itself, large; everything fades to cobalt on hover.
+   COLOUR and TYPE: black and white only, Work Sans; one cobalt hover colour.
+   LAYOUT: menu top left, home top right, name bottom right on every page. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#9A9A9A;--line:#262626;--cobalt:#2F5BFF;--ease:cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--cobalt);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.frame{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,5vw,56px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.menu li{min-height:36px;display:flex;align-items:center}
+.menu a,.home{position:relative;display:inline-block;font-weight:700;font-size:clamp(17px,1.9vw,21px);text-transform:uppercase;letter-spacing:.01em;line-height:1.25;transition:color .4s var(--ease)}
+.menu a:hover,.menu a:focus-visible,.home:hover,.home:focus-visible{color:var(--cobalt)}
+.menu a[aria-current=page]::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:currentColor}
+.home{display:none}
+body:not(.is-home) .home{display:inline-block}
+.name{justify-self:end;align-self:end;margin:0;font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:-.01em;font-size:clamp(34px,5.2vw,64px);cursor:default;white-space:nowrap}
+body:not(.is-home) .name{font-size:clamp(22px,2.6vw,30px)}
+.name a{transition:color .4s var(--ease)}
+.name a:hover,.name a:focus-visible{color:var(--cobalt)}
+main{padding:clamp(28px,5vw,56px) 0}
+.view{display:none;max-width:1100px;animation:rise .7s var(--ease)}
+.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;text-transform:uppercase;text-wrap:balance}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin:0 0 32px}
+</style>
+<div class="frame">
+<header class="top">
+<nav aria-label="Main">
+<ul class="menu">
+<li><a href="#case-studies">Case studies</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#resume">Resume</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="home" href="#">Home</a>
+</header>
+
+<main>
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;min-height:320px;padding:26px;border:1px solid var(--line);background:#000;transition:border-color .4s var(--ease),color .4s var(--ease)}
+.card:hover,.card:focus-visible{border-color:var(--cobalt);color:var(--cobalt)}
+.card h2{margin:0;font-size:26px;line-height:1.08;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.card .shows{font-size:13px;color:inherit}.shows b{font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.open{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;text-transform:uppercase;font-size:14px}
+.open{font-size:13px;letter-spacing:.04em}
+
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
+</style>
+<section class="view" id="v-case-studies" aria-labelledby="h-cs">
+<h1 id="h-cs">Case studies</h1>
+<p class="lede">Three pieces, one for each thing I do: build, launch and grow an audience. Each opens as a PDF.</p>
+<div class="cards">
+<a class="card" href="pdfs/illinoise-performed-by-you.pdf" target="_blank" rel="noopener">
+<div class="tags"><span>Release campaign</span><span>E-commerce</span><span>Project management</span></div>
+<h2>Illinoise: Performed by You</h2>
+<p>A limited reissue of Sufjan Stevens' <em>Illinoise</em>, built around the people who keep performing it. Formats, budget, timeline, rights and a UK rollout.</p>
+<p class="shows"><b>Launch</b>Formats, budget, timeline, rights and a UK rollout</p>
+<span class="open">Open PDF <svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 23 7M9 6h15v15" stroke="currentColor" stroke-width="4" fill="none"/></svg></span>
+</a>
+<a class="card" href="pdfs/icymi-relaunch-pitch.pdf" target="_blank" rel="noopener">
+<div class="tags"><span>Editorial</span><span>Content</span><span>Growth</span></div>
+<h2>ICYMI: In Case You Missed It</h2>
+<p>A new-music discovery series I pitched and launched at Three Magazine, relaunched on channels it owns, with a 12-month growth plan.</p>
+<p class="shows"><b>Audience</b>Curation, editorial and a 12-month growth plan</p>
+<span class="open">Open PDF <svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 23 7M9 6h15v15" stroke="currentColor" stroke-width="4" fill="none"/></svg></span>
+</a>
+<a class="card" href="pdfs/signalroom-case-study.pdf" target="_blank" rel="noopener">
+<div class="tags"><span>Next.js</span><span>FastAPI</span><span>scikit-learn</span><span>OpenAI API</span></div>
+<h2>SignalRoom</h2>
+<p>A tool I built that spots emerging signals in music and culture media, scores their momentum and drafts briefs a marketer can act on.</p>
+<p class="shows"><b>Build</b>A working tool, end to end: data, scoring, interface</p>
+<span class="open">Open PDF <svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 23 7M9 6h15v15" stroke="currentColor" stroke-width="4" fill="none"/></svg></span>
+</a>
+</div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.about p{font-size:17px;margin:0 0 16px;max-width:62ch}
+.about .big{font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:700;margin-bottom:22px}
+.me{list-style:none;margin:26px 0 22px;padding:0;display:flex;flex-direction:column;gap:12px}
+.me li{display:grid;grid-template-columns:30px minmax(0,1fr);font-size:16px}
+.grp{display:block;margin-top:6px}.grp b{display:inline-block;width:86px;font-weight:700}
+.aka{color:var(--mute);font-size:14px!important}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid #fff}
+.facts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{color:var(--mute);font-weight:500}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="view" id="v-about" aria-labelledby="h-about">
+<h1 id="h-about">About</h1>
+<div class="about">
+<div>
+<p class="big">Hey, I'm Gina.</p>
+<p>I've spent the last ten years taking an unconventional route into the creative world, from party promotion and systems development to project management and editorial work.</p>
+<p>I care about building people-first experiences, from the dance floor to your phone screen. These days that mostly means websites, e-commerce and the odd tool like SignalRoom.</p>
+<p>The thread through all of it: I plan, build and launch things for an audience, whether that's a website, a collection launch or a sold-out night for 400 people. Those skills travel: I've used the same planning, building and promoting muscles on a website, a product launch and a dance floor.</p>
+<p>When I'm not dreaming up ideas where creativity meets systems thinking, you'll find me DJing, curating playlists and drinking natural wine.</p>
+<ul class="me">
+<li><span aria-hidden="true">📍</span>London, by way of Cape Town</li>
+<li><span aria-hidden="true">🌐</span><span>Open to roles in:<span class="grp"><b>Build</b> web development, frontend/UX, e-commerce</span><span class="grp"><b>Launch</b> project management, label management, logistics</span><span class="grp"><b>Audience</b> music marketing, growth, A&amp;R</span></span></li>
+</ul>
+<p class="aka">Also known professionally as Gina Fredman-Jacobson, the name on my CV, LinkedIn and GitHub.</p>
+</div>
+<ul class="facts">
+<li><b>Frontend</b><span>HTML, CSS, JavaScript, TypeScript, React, Next.js, Svelte, Tailwind CSS</span></li>
+<li><b>Backend</b><span>Python, FastAPI, SQLAlchemy, SQLite, REST APIs</span></li>
+<li><b>Platforms</b><span>Shopify, WordPress, Wix, Squarespace; deployed on Vercel and Render</span></li>
+<li><b>AI &amp; data</b><span>Claude Code, OpenAI API, scikit-learn; AI built into how I work</span></li>
+<li><b>Growth</b><span>GA4, Search Console, SEO, Mailchimp; Excel (pivot tables, XLOOKUP); performance reporting</span></li>
+<li><b>Projects &amp; ops</b><span>Bookings, budgets, timelines, stock control and logistics across events, launches and stores</span></li>
+<li><b>Music</b><span>Artist booking and liaison, event production, editorial, playlist curation</span></li>
+<li><b>E-commerce</b><span>Product content, merchandising, launches, stock control, payment integrations, budgets</span></li>
+<li><b>Content</b><span>Copywriting and editing; Photoshop, Lightroom, Premiere Pro, After Effects, CapCut Pro</span></li>
+</ul>
+</div>
+</section>
+
+<style>
+.xp{list-style:none;margin:0 0 40px;padding:0;border-top:1px solid #fff;max-width:980px}
+.xp li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.xp .when{color:var(--mute);font-size:14px;white-space:nowrap;padding-top:3px}
+.xp h2{margin:0 0 2px;font-size:18px;font-weight:700;line-height:1.3}
+.xp .org{color:var(--mute);font-size:14px;margin:0 0 8px}
+.xp p{margin:0;font-size:15px;max-width:70ch}
+.sub{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+@media(max-width:600px){.xp li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="view" id="v-resume" aria-labelledby="h-cv">
+<h1 id="h-cv">Resume</h1>
+<p class="lede">E-commerce, web development and ideation.</p>
+<p class="sub">Experience</p>
+<ul class="xp">
+<li><span class="when">2018 – 2022</span><div><h2>Web &amp; E-commerce Manager</h2><p class="org">Convoy, Cape Town</p><p>I ran the boutique's Shopify store and shop floor on my own: around 200 products from about 20 independent designers, five or six collection launches a year, all the product photography, the stock, and monthly reports for each designer.</p></div></li>
+<li><span class="when">2021 – 2025</span><div><h2>Website Designer, Manager &amp; Administrator</h2><p class="org">J-Link Network, remote</p><p>I redesigned and ran an international platform with a team spread across several continents, and organic traffic grew by 55%. When I left, I trained the person who took over.</p></div></li>
+<li><span class="when">2020 – 2025</span><div><h2>Digital &amp; Marketing Lead (Board Member)</h2><p class="org">JDI, nonprofit</p><p>As a board member I looked after the website, the design and the newsletter, which went out every month for four years. Instagram traffic grew by roughly half.</p></div></li>
+<li><span class="when">2018 – present</span><div><h2>Freelance Web Developer</h2><p class="org">Remote</p><p>Websites for fashion, creative and not-for-profit clients, including ONE2ONE Africa.</p></div></li>
+<li><span class="when">2015 – 2025</span><div><h2>Founder &amp; Events Producer</h2><p class="org">Music events brand, Cape Town</p><p>Ten years of putting on nights, including 5+ sold-out events of 100–400 people, from booking the artists to running the ads. I also co-organised Red Bull x Ableton skill-shares for women and gender-diverse people, after which many of them got their first bookings.</p></div></li>
+<li><span class="when">2019 – 2020</span><div><h2>Editorial Intern</h2><p class="org">Three Magazines and Media, Cape Town</p><p>I wrote, edited and proofread, and launched “In Case You Missed It”, a monthly section of short reviews with a local music playlist.</p></div></li>
+<li><span class="when">2018 – 2019</span><div><h2>Project Manager</h2><p class="org">Uber Cool Events &amp; Durban Street Food Festival, Cape Town</p><p>Bookings, budgets, admin and social media for another organiser's events.</p></div></li>
+</ul>
+<p class="sub">Education</p>
+<ul class="xp">
+<li><span class="when">2021 – 2023</span><div><h2>Certificate in Information Technology &amp; Systems Development</h2><p class="org">WeThinkCode_, Cape Town · NQF Level 5, South Africa</p><p>Languages: English (native), Afrikaans (basic)</p></div></li>
+</ul>
+</section>
+
+<style>
+.links{list-style:none;margin:0;padding:0;border-top:1px solid #fff;max-width:900px}
+.links li{border-bottom:1px solid var(--line)}
+.links a,.links .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;text-transform:uppercase;font-size:clamp(22px,3.4vw,40px);letter-spacing:-.01em;transition:color .4s var(--ease)}
+.links a:hover,.links a:focus-visible{color:var(--cobalt)}
+.links a:hover small{color:var(--cobalt)}
+.links small{font-size:14px;font-weight:500;text-transform:none;color:var(--mute)}
+.links svg{flex:none}
+.copy{font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 20px;border:1px solid #fff;border-radius:999px;color:#fff;cursor:pointer;background:none;transition:color .4s var(--ease),border-color .4s var(--ease)}
+.copy:hover,.copy:focus-visible{color:var(--cobalt);border-color:var(--cobalt)}
+</style>
+<section class="view" id="v-contact" aria-labelledby="h-contact">
+<h1 id="h-contact">Contact</h1>
+<p class="lede">The quickest way to reach me is email. On LinkedIn and GitHub I'm Gina Fredman-Jacobson. I'm in London and open to full-time and contract roles.</p>
+<ul class="links">
+<li><div class="row"><span>Email <small id="mail">gina12617@gmail.com</small></span><button class="copy" type="button" id="copy">Copy</button></div></li>
+<li><a href="https://www.linkedin.com/in/ginafredmanjacobson/" target="_blank" rel="noopener"><span>LinkedIn <small>ginafredmanjacobson</small></span><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 23 7M9 6h15v15" stroke="currentColor" stroke-width="4" fill="none"/></svg></a></li>
+<li><a href="https://github.com/ginafredmanjacobson" target="_blank" rel="noopener"><span>GitHub <small>ginafredmanjacobson</small></span><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 25 23 7M9 6h15v15" stroke="currentColor" stroke-width="4" fill="none"/></svg></a></li>
+</ul>
+</section>
+</main>
+
+<p class="name"><a href="#">Gina Nolitha</a></p>
+</div>
+
+<script>
+{
+  const views = ['case-studies', 'about', 'resume', 'contact'];
+  const links = document.querySelectorAll('.menu a');
+  const show = () => {
+    const h = location.hash.slice(1);
+    const cur = views.includes(h) ? h : '';
+    document.body.classList.toggle('is-home', !cur);
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + cur));
+    links.forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.title = cur ? cur.replace('-', ' ').replace(/^./, c => c.toUpperCase()) + ' · Gina Nolitha' : 'Gina Nolitha';
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('mail').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select to copy'; }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
+}
+</script>
+</body>
+</html>
